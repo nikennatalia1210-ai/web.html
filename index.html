@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyelita Yum! - Stok Update</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #b32778 50%, #ec60a1 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #e2afd3;
+    text-shadow: 0 0 20px rgb(212, 62, 132);
+    margin-bottom: 0; /* Ubah ke 0 */
+}
+
+.header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+.main-logo {
+    height: 70px; 
+    width: auto;
+    filter: drop-shadow(0 0 10px rgba(212, 62, 132, 0.8));
+}
+
+        .container {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            width: 320px;
+            padding: 30px;
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .image-wrapper img {
+    width: 100%;            
+    height: 100%;           
+    object-fit: contain;  
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .content { margin-top: 15px; text-align: center; }
+        
+        .stock-label {
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 227, 235, 0.774);
+            color: #ff008c;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .stock-out {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .price { font-size: 1.5rem; font-weight: 700; color:  #ebaacd ; margin: 10px 0; }
+
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            border: 2px solid #ff9cd2;
+            background: transparent;
+            color:  #ff9cd2;
+        }
+
+        .btn-add:hover:not(:disabled) {
+            background:  #ff9cd2;
+            color: #be4488;
+        }
+
+        .btn-add:disabled {
+            border-color: #555;
+            color: #555;
+            cursor: not-allowed;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(202, 109, 174, 0.95);
+            border: 2px solid #fab2da;
+            width: 300px;
+            padding: 20px;
+            border-radius: 20px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
+        
+        .btn-wa {
+            background: #25d366;
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>NYELITA YUM STORE</h1>
+
+    <<div class="header-container">
+    <img src="nyai_jelita-removebg-preview.png" alt="Logo" class="main-logo">
+</div>
+            <div class="container"> <div class="product-card" id="prod-0">
+                <div class="image-wrapper">
+                    <img src="buaya-removebg-preview.png">
+                </div>
+                <div id="stock-view-0" class="stock-label">Stok: 30</div>
+                <h2>Roti Buaya</h2>
+                <p style="font-size: 0.8rem; color: #aaa; margin: 10px 0;">"Roti Buaya Es Krim: Cara baru menikmati jajanan khas Betawi. Lembut rotinya, dingin es krimnya—perpaduan unik yang bikin nagih di setiap gigitan!"</p>
+                <div class="price">Rp 10.000</div>
+                <button id="btn-0" class="btn-add" onclick="tambahKeKeranjang(0, 'Roti Buaya', 10000)">Tambah Keranjang</button>
+    
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay">
+        <h3 style="color: #ff008c; margin-bottom: 15px; text-align: center;">🛒 Pesanan</h3>
+        <div id="itemContainer"></div>
+        <hr style="border: 0; border-top: 1px solid #333; margin: 10px 0;">
+        <div style="font-weight: bold; text-align: center;">Total: <span id="totalHarga">Rp 0</span></div>
+        <button class="btn-wa" onclick="checkoutWA()">Kirim ke WhatsApp</button>
+    </div>
+
+    <script>
+        let dataProduk = [
+            { id: 0, nama: "Roti Buaya", harga: 12000, stok: 30 },
+            { id: 1, nama: "Sky Phantom", harga: 8500000, stok: 2 }
+        ];
+
+        let keranjang = [];
+        let total = 0;
+
+        function tambahKeKeranjang(index, nama, harga) {
+            if (dataProduk[index].stok > 0) {
+                dataProduk[index].stok -= 1;
+                
+                keranjang.push({ nama, harga });
+                total += harga;
+
+                updateTampilanStok(index);
+                
+                document.getElementById('cartOverlay').style.display = 'block';
+                renderKeranjang();
+            }
+        }
+
+        function updateTampilanStok(index) {
+            const label = document.getElementById(`stock-view-${index}`);
+            const tombol = document.getElementById(`btn-${index}`);
+            const sisaStok = dataProduk[index].stok;
+
+            if (sisaStok > 0) {
+                label.innerText = `Stok: ${sisaStok}`;
+            } else {
+                label.innerText = "HABIS";
+                label.classList.add("stock-out");
+                tombol.innerText = "Stok Habis";
+                tombol.disabled = true;
+            }
+        }
+
+        function renderKeranjang() {
+            const container = document.getElementById('itemContainer');
+            container.innerHTML = '';
+            keranjang.forEach((item) => {
+                container.innerHTML += `<div class="cart-item"><span>${item.nama}</span><span>Rp ${item.harga.toLocaleString()}</span></div>`;
+            });
+            document.getElementById('totalHarga').innerText = "Rp " + total.toLocaleString();
+        }
+
+        function checkoutWA() {
+            const noWA = "6285875255300"; 
+            let teks = "Halo Admin! Saya ingin memesan:\n\n";
+            keranjang.forEach((it, i) => {
+                teks += `${i+1}. ${it.nama} (Rp ${it.harga.toLocaleString()})\n`;
+            });
+            teks += `\n*Total: Rp ${total.toLocaleString()}*`;
+            
+            window.open(`https://wa.me/${noWA}?text=${encodeURIComponent(teks)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
